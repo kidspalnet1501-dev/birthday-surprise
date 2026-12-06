@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f5">
+<title>WishBloom — Create a Little Birthday Magic</title>
+<style>
+:root{--ink:#332b35;--muted:#817783;--pink:#ef9eae;--rose:#d96e89;--cream:#fff8f5;--line:#f0e5e5;--lav:#eee8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,6vw,84px);border-bottom:1px solid #f3e9e7;background:#fffaf8;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold;letter-spacing:-1px}.logo span{color:var(--rose)}.nav small{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.hero{max-width:1180px;margin:auto;padding:66px 24px 50px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center}
+.eyebrow{color:var(--rose);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font:clamp(46px,6vw,76px)/.99 Georgia,serif;letter-spacing:-2.5px;margin:18px 0}h1 em{color:var(--rose);font-weight:400}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:480px}
+.primary,.secondary{border:0;border-radius:999px;padding:15px 24px;font-weight:700;transition:.2s}.primary{background:var(--ink);color:white;box-shadow:0 8px 22px #332b3522}.primary:hover{transform:translateY(-2px);background:#594454}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-art{min-height:390px;position:relative;display:grid;place-items:center}
+.orbit{width:min(100%,460px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#f9e7e9 55%,#f1dce5 100%);display:grid;place-items:center;position:relative}
+.sample{width:57%;aspect-ratio: .76;background:#fffdfb;border:1px solid #fff;border-radius:8px;box-shadow:0 25px 55px #7b53652b;transform:rotate(5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden}
+.sample:before,.sample:after{content:"✿";position:absolute;color:#e8a1ad;font-size:50px;opacity:.8}.sample:before{top:8px;left:12px}.sample:after{bottom:8px;right:12px}
+.sample .tiny{font:italic 14px Georgia;color:#b57c8b}.sample strong{font:clamp(26px,3vw,39px)/1.1 Georgia;color:#5a4050;margin:12px 0}.sample .cake{font-size:53px;margin:8px}
+.floating{position:absolute;font-size:35px;filter:drop-shadow(0 5px 7px #b48b9b22)}.f1{top:10%;left:9%}.f2{right:8%;top:22%}.f3{bottom:8%;left:17%}.f4{right:9%;bottom:12%}
+.section{padding:55px 24px 70px;background:#fffdfc}.section-inner{max-width:1120px;margin:auto}.center{text-align:center}.center h2{font:42px Georgia,serif;margin:12px 0}.sub{color:var(--muted);line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.step{background:#fff8f6;border:1px solid var(--line);border-radius:20px;padding:24px}.step .num{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#f8e2e7;color:#a95d73;font-weight:bold}.step h3{font:22px Georgia;margin:16px 0 8px}.step p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.builder{padding:65px 24px 80px;display:none}.builder.active{display:block}.builder-inner{max-width:1120px;margin:auto}.builder-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.builder-head h2{font:42px Georgia;margin:8px 0}.workbench{display:grid;grid-template-columns:350px 1fr;gap:22px;align-items:start}.panel,.preview-panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 35px #5133430a}.field{margin:0 0 17px}.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffdfc;color:var(--ink);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#d98ca0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd}.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--rose)}
+.decor{display:flex;gap:8px;flex-wrap:wrap}.decor button{border:1px solid var(--line);background:#fff9f7;border-radius:10px;padding:8px 11px;font-size:21px}
+.card-preview-wrap{background:#faf3f2;border-radius:18px;padding:clamp(18px,4vw,48px);display:grid;place-items:center;min-height:560px}
+.card{width:min(100%,440px);aspect-ratio:.78;background:#fffaf8;border:1px solid #f2e5e5;box-shadow:0 20px 50px #62465320;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 28px;color:#654b59;transition:background .2s}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #dbaab5;pointer-events:none}
+.card .card-decor{font-size:40px;letter-spacing:9px;min-height:48px;z-index:1}
+.card .card-kicker{font:italic 17px Georgia;color:#b77b8d;margin-top:15px;z-index:1}
+.card h2{font:clamp(36px,5vw,53px)/1.04 Georgia,serif;margin:15px 0;max-width:100%;overflow-wrap:anywhere;z-index:1}
+.card .message{font:17px/1.6 Georgia,serif;white-space:pre-wrap;max-width:95%;z-index:1}
+.card .from{font:italic 15px Georgia;margin-top:24px;z-index:1}
+.card .bottom-decor{position:absolute;bottom:22px;font-size:32px;z-index:1}
+.preview-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+footer{padding:30px 20px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fffaf8}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:300px}.orbit{max-width:340px}.steps{grid-template-columns:1fr}.workbench{grid-template-columns:1fr}.builder-head{display:block}.card-preview-wrap{min-height:470px}}
+@media(max-width:440px){h1{font-size:49px}.nav{height:64px}.nav small{display:none}.panel,.preview-panel{padding:16px}.card-preview-wrap{padding:14px;min-height:420px}.card{padding:25px 20px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="logo">wish<span>bloom</span> ✿</div><small>A little birthday magic</small><button class="secondary" onclick="openBuilder()">Make a card ↗</button></header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">A thoughtful little surprise</div><h1>Make their day<br><em>feel special.</em></h1><p class="lead">Create a birthday card that's full of love. Choose a look, add your own words, and send a little happiness — wherever they are.</p><div class="hero-actions"><button class="primary" onclick="openBuilder()">Create your birthday card <span>→</span></button><button class="secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button></div></div>
+ <div class="hero-art"><div class="orbit"><div class="sample"><div class="tiny">a little wish for you</div><strong>Happy<br>Birthday!</strong><div class="cake">🎂</div><div class="tiny">may your day bloom with joy</div></div></div><div class="floating f1">🌷</div><div class="floating f2">✨</div><div class="floating f3">🎈</div><div class="floating f4">💌</div></div>
+</section>
+<section class="section" id="how"><div class="section-inner"><div class="center"><div class="eyebrow">Simple as a smile</div><h2>Make it yours in 3 steps</h2><p class="sub">No account. No fuss. Just a lovely card made by you.</p></div><div class="steps"><article class="step"><div class="num">01</div><h3>Choose your style</h3><p>Pick a soft floral, dreamy lavender, sunshine yellow or classic birthday look.</p></article><article class="step"><div class="num">02</div><h3>Add your words</h3><p>Write their name, your heartfelt message and who the wishes are from.</p></article><article class="step"><div class="num">03</div><h3>Share the joy</h3><p>Download your card or share a birthday message with friends and family.</p></article></div></div></section>
+<section class="builder" id="builder"><div class="builder-inner"><div class="builder-head"><div><div class="eyebrow">Your little creation studio</div><h2>Let's make a card.</h2><p class="sub">Every detail can be changed. Make it from the heart.</p></div><button class="secondary" onclick="closeBuilder()">← Back to home</button></div>
+<div class="workbench"><div class="panel">
+ <div class="field"><label for="recipient">Who's celebrating?</label><input id="recipient" value="Someone Special" maxlength="32"></div>
+ <div class="field"><label for="message">Your birthday message</label><textarea id="message" maxlength="260">Wishing you a day filled with laughter, love and all the little things that make you happy.</textarea></div>
+ <div class="field"><label for="sender">From</label><input id="sender" value="With love, me" maxlength="32"></div>
+ <div class="field"><label>Choose a colour</label><div class="swatches"><button class="swatch" style="background:#fff0f2" data-bg="#fff0f2" aria-label="Blush pink" aria-pressed="true"></button><button class="swatch" style="background:#f1edff" data-bg="#f1edff" aria-label="Lavender" aria-pressed="false"></button><button class="swatch" style="background:#fff5d9" data-bg="#fff5d9" aria-label="Sunshine" aria-pressed="false"></button><button class="swatch" style="background:#eaf5f7" data-bg="#eaf5f7" aria-label="Sky blue" aria-pressed="false"></button><button class="swatch" style="background:#eff5e9" data-bg="#eff5e9" aria-label="Sage" aria-pressed="false"></button></div></div>
+ <div class="field"><label>Add a little decoration</label><div class="decor"><button type="button">🌷</button><button type="button">🌸</button><button type="button">🎂</button><button type="button">🎈</button><button type="button">✨</button><button type="button">💖</button></div></div>
+ <button class="primary" style="width:100%" onclick="downloadCard()">Download your card ↓</button>
+ </div>
+ <div class="preview-panel"><div class="card-preview-wrap"><div class="card" id="card"><div class="card-decor" id="topDecor">✿ ✿</div><div class="card-kicker">a little wish for you</div><h2>Happy<br>Birthday,<br><span id="cardName">Someone Special</span>!</h2><div class="message" id="cardMessage">Wishing you a day filled with laughter, love and all the little things that make you happy.</div><div class="from" id="cardSender">With love, me</div><div class="bottom-decor" id="bottomDecor">🎂 ✨</div></div></div><div class="preview-actions"><button class="secondary" onclick="shareCard()">Share card ↗</button><button class="secondary" onclick="resetCard()">Reset</button></div><p class="note">Your card is created in your browser. Your words stay on your device.</p></div>
+</div></div></section>
+</main>
+<footer>Made with ♡ by WishBloom · A little happiness, made by you.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function openBuilder(){$('builder').classList.add('active');$('builder').scrollIntoView({behavior:'smooth'});}
+function closeBuilder(){$('builder').classList.remove('active');$('home').scrollIntoView({behavior:'smooth'});}
+function update(){ $('cardName').textContent=$('recipient').value||'Someone Special';$('cardMessage').textContent=$('message').value;$('cardSender').textContent=$('sender').value;}
+['recipient','message','sender'].forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('card').style.background=b.dataset.bg;}));
+document.querySelectorAll('.decor button').forEach(b=>b.addEventListener('click',()=>{$('bottomDecor').textContent+=' '+b.textContent;}));
+function resetCard(){$('recipient').value='Someone Special';$('message').value='Wishing you a day filled with laughter, love and all the little things that make you happy.';$('sender').value='With love, me';$('bottomDecor').textContent='🎂 ✨';$('card').style.background='#fff0f2';document.querySelectorAll('.swatch').forEach((x,i)=>x.setAttribute('aria-pressed',i===0?'true':'false'));update();}
+async function shareCard(){const text=`🎂 Happy Birthday, ${$('recipient').value}!\n\n${$('message').value}\n\n${$('sender').value}\n\nMade with WishBloom`;if(navigator.share){try{await navigator.share({title:'A birthday wish for you',text});}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert('Birthday message copied! You can paste it into WhatsApp.');}catch(e){alert(text);}}}
+function downloadCard(){const card=$('card').outerHTML;const style=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('')}catch(e){return ''}}).join('');const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print or save your card.');return;}w.document.write(`<!doctype html><html><head><title>My WishBloom Card</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;padding:20px;font-family:Georgia,serif}${style}.card{width:440px;max-width:90vw;print-color-adjust:exact;-webkit-print-color-adjust:exact}@media print{body{padding:0}.card{box-shadow:none}}</style></head><body>${card}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+</script>
+</body></html>
